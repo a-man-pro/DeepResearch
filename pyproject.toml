@@ -1,0 +1,14 @@
+[project]
+name = "deepresearch"
+version = "1.0.0"
+description = "剧场企业报表分析知识库系统"
+authors = [{name = "DeepResearch Team"}]
+requires-python = ">=3.10"
+readme = "README.md"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["app"]

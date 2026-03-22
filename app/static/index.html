@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepResearch - 剧场报表分析</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎭 DeepResearch</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="chat">
+                    <span class="icon">💬</span>
+                    <span>对话分析</span>
+                </a>
+                <a href="#" class="nav-item" data-page="documents">
+                    <span class="icon">📄</span>
+                    <span>文档管理</span>
+                </a>
+                <a href="#" class="nav-item" data-page="sessions">
+                    <span class="icon">🔐</span>
+                    <span>会话管理</span>
+                </a>
+                <a href="#" class="nav-item" data-page="profile">
+                    <span class="icon">👤</span>
+                    <span>个人设置</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <span class="user-avatar">👤</span>
+                    <span class="user-name" id="currentUserName">用户</span>
+                </div>
+                <button class="btn btn-logout" onclick="logout()">退出登录</button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <div id="chatPage" class="page active">
+                <div class="page-header">
+                    <h1>对话分析</h1>
+                    <button class="btn btn-primary" onclick="createNewConversation()">新建对话</button>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="conversation-list" id="conversationList">
+                        <div class="conversation-item active">
+                            <span class="conv-title">新对话</span>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-main">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="welcome-message">
+                                <h2>欢迎使用 DeepResearch</h2>
+                                <p>上传剧场报表文档，开始智能分析</p>
+                                <div class="quick-actions">
+                                    <button class="btn btn-outline" onclick="showUploadModal()">
+                                        📤 上传文档
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <div class="attached-docs" id="attachedDocs"></div>
+                            <div class="chat-input-box">
+                                <textarea id="messageInput" placeholder="输入您的问题，例如：分析这份报表的票房趋势..." rows="3"></textarea>
+                                <div class="input-actions">
+                                    <button class="btn btn-icon" onclick="showUploadModal()" title="上传文档">
+                                        📎
+                                    </button>
+                                    <button class="btn btn-primary" onclick="sendMessage()">
+                                        发送
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="documentsPage" class="page">
+                <div class="page-header">
+                    <h1>文档管理</h1>
+                    <button class="btn btn-primary" onclick="showUploadModal()">上传文档</button>
+                </div>
+                
+                <div class="documents-grid" id="documentsGrid">
+                </div>
+            </div>
+            
+            <div id="sessionsPage" class="page">
+                <div class="page-header">
+                    <h1>会话管理</h1>
+                    <button class="btn btn-danger" onclick="revokeAllSessions()">撤销所有会话</button>
+                </div>
+                
+                <div class="sessions-list" id="sessionsList">
+                </div>
+            </div>
+            
+            <div id="profilePage" class="page">
+                <div class="page-header">
+                    <h1>个人设置</h1>
+                </div>
+                
+                <div class="profile-form">
+                    <div class="form-group">
+                        <label>用户名</label>
+                        <input type="text" id="profileUsername" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>邮箱</label>
+                        <input type="email" id="profileEmail" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>姓名</label>
+                        <input type="text" id="profileFullName">
+                    </div>
+                    <div class="form-group">
+                        <label>部门</label>
+                        <input type="text" id="profileDepartment">
+                    </div>
+                    <button class="btn btn-primary" onclick="updateProfile()">保存修改</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>上传文档</h3>
+                <button class="btn-close" onclick="hideUploadModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept=".pdf,.docx,.xlsx,.xls,.csv,.txt" multiple hidden>
+                    <div class="upload-icon">📤</div>
+                    <p>拖拽文件到此处或点击上传</p>
+                    <p class="upload-hint">支持 PDF, DOCX, XLSX, XLS, CSV, TXT 格式</p>
+                </div>
+                <div class="upload-list" id="uploadList"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="hideUploadModal()">取消</button>
+                <button class="btn btn-primary" onclick="uploadFiles()">上传</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
